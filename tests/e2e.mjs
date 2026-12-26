@@ -147,7 +147,10 @@ try {
   panel.on('pageerror', (e) => errors.push(String(e)));
   await panel.waitForTimeout(400);
   ok('panel loads with no script errors', errors.length === 0);
-  ok('panel shows the run button', (await panel.textContent('#run-btn')) === 'Check this page');
+  ok(
+    'panel shows the run button',
+    await panel.getByRole('button', { name: 'Check this page', exact: true }).isVisible()
+  );
 } finally {
   await close();
   server.close();
